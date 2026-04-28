@@ -1,0 +1,49 @@
+[
+    {
+        "timestamp": "2026-04-28 09:45:07",
+        "data": {
+            "prediction": 1,
+            "status": "Heart Disease Detected",
+            "confidence": 0.9280764525903861,
+            "probability_healthy": 0.07192354740961514,
+            "probability_disease": 0.9280764525903861,
+            "risk_factors": [
+                "High cholesterol (>240 mg/dL)"
+            ],
+            "risk_level": "High",
+            "recommendation": "Please consult a cardiologist immediately"
+        }
+    },
+    {
+        "timestamp": "2026-04-28 09:52:57",
+        "data": {
+            "prediction": 0,
+            "status": "Healthy",
+            "confidence": 0.7991409416324626,
+            "probability_healthy": 0.7991409416324626,
+            "probability_disease": 0.20085905836753826,
+            "risk_factors": [
+                "Low maximum heart rate achieved"
+            ],
+            "risk_level": "High",
+            "recommendation": "Continue regular health checkups"
+        }
+    },
+    {
+        "timestamp": "2026-04-28 09:53:33",
+        "data": {
+            "prediction": 1,
+            "status": "Heart Disease Detected",
+            "confidence": 0.8907349764379102,
+            "probability_healthy": 0.10926502356209013,
+            "probability_disease": 0.8907349764379102,
+            "risk_factors": [
+                "High cholesterol (>240 mg/dL)",
+                "Significant ST depression (>2mm)",
+                "Typical angina chest pain"
+            ],
+            "risk_level": "High",
+            "recommendation": "Please consult a cardiologist immediately"
+        }
+    }
+]

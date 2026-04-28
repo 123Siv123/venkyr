@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardioVascular Risk Assessment Platform - Medical Diagnostics</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0F3460;
+            --primary-blue: #1B4965;
+            --accent-red: #E63946;
+            --accent-green: #06A77D;
+            --warning-orange: #F77F00;
+            --light-bg: #F8F9FA;
+            --white: #FFFFFF;
+            --text-dark: #2C3E50;
+            --text-light: #7F8C8D;
+            --border-color: #E0E0E0;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        html, body {
+            height: 100%;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ============ HEADER & NAVIGATION ============ */
+        .navbar-professional {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            box-shadow: var(--shadow-md);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-professional .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .navbar-professional .logo i {
+            font-size: 1.8rem;
+            color: var(--accent-green);
+        }
+
+        .navbar-professional .user-info {
+            color: var(--white);
+            font-size: 0.9rem;
+            margin-left: auto;
+        }
+
+        .navbar-professional .user-info .timestamp {
+            opacity: 0.8;
+            font-size: 0.85rem;
+        }
+
+        /* ============ MAIN LAYOUT ============ */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .sidebar-nav {
+            width: 250px;
+            background: var(--white);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sidebar-nav .nav-section {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-nav .nav-section:first-child {
+            padding-top: 0;
+        }
+
+        .sidebar-nav .nav-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            padding: 0 1.5rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-nav .nav-item {
+            padding: 0.75rem 1.5rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav .nav-item:hover {
+            background-color: var(--light-bg);
+            border-left-color: var(--accent-green);
+            color: var(--primary-blue);
+        }
+
+        .sidebar-nav .nav-item.active {
+            background-color: rgba(6, 167, 125, 0.1);
+            color: var(--accent-green);
+            border-left-color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        .sidebar-nav .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        /* ============ DASHBOARD HEADER ============ */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-header h1 i {
+            font-size: 2.2rem;
+            color: var(--accent-green);
+        }
+
+        .page-header .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .header-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .header-btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .header-btn-secondary {
+            background: var(--light-bg);
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .header-btn-secondary:hover {
+            background: var(--white);
+            border-color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        /* ============ TABS ============ */
+        .tab-navigation {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .tab-nav-item {
+            padding: 1rem 1.5rem;
+            color: var(--text-light);
+            background: none;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .tab-nav-item:hover {
+            color: var(--primary-blue);
+        }
+
+        .tab-nav-item.active {
+            color: var(--accent-green);
+            border-bottom-color: var(--accent-green);
+        }
+
+        /* ============ CARDS & CONTAINERS ============ */
+        .card-professional {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card-professional:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .card-professional .card-header-pro {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, rgba(6, 167, 125, 0.3) 100%);
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .card-professional .card-header-pro h5 {
+            margin: 0;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-professional .card-body-pro {
+            padding: 2rem;
+        }
+
+        /* ============ FORM ELEMENTS ============ */
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--accent-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section-title i {
+            color: var(--accent-green);
+            font-size: 1.3rem;
+        }
+
+        .form-group-pro {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group-pro label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-group-pro label .label-hint {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 400;
+            margin-left: auto;
+        }
+
+        .form-group-pro label i {
+            color: var(--primary-blue);
+            font-size: 1rem;
+        }
+
+        .form-control-pro {
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+            color: var(--text-dark);
+        }
+
+        .form-control-pro:focus {
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 3px rgba(6, 167, 125, 0.1);
+            outline: none;
+        }
+
+        .form-control-pro:disabled {
+            background: var(--light-bg);
+            cursor: not-allowed;
+        }
+
+        .form-control-pro.is-invalid {
+            border-color: var(--accent-red);
+        }
+
+        .form-control-pro.is-valid {
+            border-color: var(--accent-green);
+        }
+
+        .help-text {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .help-text i {
+            font-size: 0.75rem;
+            color: var(--warning-orange);
+        }
+
+        /* ============ BUTTONS ============ */
+        .btn-pro {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-pro-primary {
+            background: linear-gradient(135deg, var(--accent-green) 0%, #058c6b 100%);
+            color: var(--white);
+        }
+
+        .btn-pro-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(6, 167, 125, 0.4);
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .btn-pro-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-pro-secondary {
+            background: var(--light-bg);
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-pro-secondary:hover {
+            background: var(--white);
+            border-color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .btn-pro-danger {
+            background: var(--accent-red);
+            color: var(--white);
+        }
+
+        .btn-pro-danger:hover {
+            background: #c1303a;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        /* ============ RESULTS DISPLAY ============ */
+        .results-container {
+            display: none;
+            animation: slideInUp 0.5s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-card-status {
+            border-left: 5px solid;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-card-status.positive {
+            border-left-color: var(--accent-red);
+            background: rgba(230, 57, 70, 0.05);
+        }
+
+        .result-card-status.negative {
+            border-left-color: var(--accent-green);
+            background: rgba(6, 167, 125, 0.05);
+        }
+
+        .result-status-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .result-status-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .result-card-status.positive .result-status-title {
+            color: var(--accent-red);
+        }
+
+        .result-card-status.negative .result-status-title {
+            color: var(--accent-green);
+        }
+
+        .confidence-display {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .confidence-score-main {
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        .confidence-score-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .confidence-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        .probability-bars {
+            margin-top: 1.5rem;
+        }
+
+        .probability-item {
+            margin-bottom: 1rem;
+        }
+
+        .probability-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .probability-bar {
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .probability-fill {
+            height: 100%;
+            transition: width 0.8s ease;
+            border-radius: 4px;
+        }
+
+        .probability-fill.healthy {
+            background: linear-gradient(90deg, var(--accent-green) 0%, #06b988 100%);
+        }
+
+        .probability-fill.disease {
+            background: linear-gradient(90deg, var(--accent-red) 0%, #f5505a 100%);
+        }
+
+        /* ============ RISK FACTORS ============ */
+        .risk-factors-container {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .risk-factors-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .risk-factors-title i {
+            color: var(--warning-orange);
+        }
+
+        .risk-factor-item {
+            padding: 0.8rem;
+            background: var(--white);
+            border-left: 3px solid var(--warning-orange);
+            border-radius: 4px;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .risk-factor-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .risk-factor-item i {
+            font-size: 1.1rem;
+            color: var(--warning-orange);
+            margin-top: 0.2rem;
+            flex-shrink: 0;
+        }
+
+        .risk-factor-text {
+            flex: 1;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        /* ============ METRICS GRID ============ */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .metric-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-blue);
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        /* ============ TABLES ============ */
+        .table-professional {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .table-professional thead {
+            background: var(--light-bg);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .table-professional th {
+            padding: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-align: left;
+        }
+
+        .table-professional td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .table-professional tbody tr:hover {
+            background: var(--light-bg);
+        }
+
+        /* ============ ALERTS ============ */
+        .alert-pro {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .alert-pro.success {
+            background: rgba(6, 167, 125, 0.1);
+            border-left-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .alert-pro.error {
+            background: rgba(230, 57, 70, 0.1);
+            border-left-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        .alert-pro.warning {
+            background: rgba(247, 127, 0, 0.1);
+            border-left-color: var(--warning-orange);
+            color: var(--warning-orange);
+        }
+
+        .alert-pro.info {
+            background: rgba(27, 73, 101, 0.1);
+            border-left-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .alert-pro i {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        /* ============ LOADING & SPINNER ============ */
+        .spinner-pro {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner-pro.active {
+            display: block;
+        }
+
+        .spinner-pro .spinner {
+            border: 4px solid var(--light-bg);
+            border-top: 4px solid var(--accent-green);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ============ FOOTER ============ */
+        .footer-pro {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .main-wrapper {
+                flex-direction: column;
+            }
+
+            .sidebar-nav {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                max-height: auto;
+            }
+
+            .content-area {
+                padding: 1rem;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-navigation {
+                overflow-x: auto;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <div class="navbar-professional">
+        <div class="d-flex align-items-center" style="gap: 20px;">
+            <a href="#" class="logo">
+                <i class="fas fa-heartbeat"></i>
+                CardioVascular PRO
+            </a>
+            <div style="flex: 1; text-align: center; color: rgba(255,255,255,0.7); font-size: 0.85rem;">
+                <strong style="color: white;">Medical Diagnostics Platform</strong> | Enterprise Risk Assessment System
+            </div>
+            <div class="user-info">
+                <div><strong>Clinical Assessment</strong></div>
+                <div class="timestamp" id="currentTime">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+        <!-- SIDEBAR -->
+        <div class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-title"><i class="fas fa-tasks"></i> Main</div>
+                <a href="#" class="nav-item active" onclick="switchTab('assessment')">
+                    <i class="fas fa-stethoscope"></i>
+                    <span>Risk Assessment</span>
+                </a>
+                <a href="#" class="nav-item" onclick="switchTab('history')">
+                    <i class="fas fa-history"></i>
+                    <span>Patient History</span>
+                </a>
+                <a href="#" class="nav-item" onclick="switchTab('analytics')">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-title"><i class="fas fa-tools"></i> Tools</div>
+                <a href="#" class="nav-item" onclick="exportData()">
+                    <i class="fas fa-download"></i>
+                    <span>Export Report</span>
+                </a>
+                <a href="#" class="nav-item" onclick="printAssessment()">
+                    <i class="fas fa-print"></i>
+                    <span>Print Results</span>
+                </a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-title"><i class="fas fa-info-circle"></i> Info</div>
+                <a href="#" class="nav-item" onclick="showAbout()">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>About System</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showGuidelines()">
+                    <i class="fas fa-book"></i>
+                    <span>Guidelines</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="content-area">
+            <!-- ASSESSMENT TAB -->
+            <div id="assessment-tab" class="tab-content">
+                <div class="page-header">
+                    <h1><i class="fas fa-heartbeat"></i> Cardiovascular Risk Assessment</h1>
+                    <div class="header-actions">
+                        <button class="header-btn header-btn-secondary" onclick="clearForm()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-professional">
+                    <div class="card-header-pro">
+                        <h5><i class="fas fa-user-md"></i> Patient Clinical Data Entry</h5>
+                    </div>
+                    <div class="card-body-pro">
+                        <form id="assessmentForm" novalidate>
+                            <!-- Demographics Section -->
+                            <div class="form-section">
+                                <div class="form-section-title">
+                                    <i class="fas fa-user"></i> Demographics
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group-pro">
+                                            <label for="Age">
+                                                <i class="fas fa-birthday-cake"></i>
+                                                Age
+                                                <span class="label-hint">years</span>
+                                            </label>
+                                            <input type="number" class="form-control-pro" id="Age" name="Age" min="28" max="77" placeholder="e.g., 45" required>
+                                            <div class="help-text"><i class="fas fa-info-circle"></i> Range: 28-77 years</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group-pro">
+                                            <label for="Sex">
+                                                <i class="fas fa-venus-mars"></i>
+                                                Gender
+                                            </label>
+                                            <select class="form-control-pro" id="Sex" name="Sex" required>
+                                                <option value="">-- Select Gender --</option>
+                                                <option value="0">Female</option>
+                                                <option value="1">Male</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cardiac Section -->
+                            <div class="form-section">
+                                <div class="form-section-title">
+                                    <i class="fas fa-heart"></i> Cardiac Assessment
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group-pro">
+                                            <label for="ChestPainType">
+                                                <i class="fas fa-lungs"></i>
+                                                Chest Pain Type
+                                            </label>
+                                            <select class="form-control-pro" id="ChestPainType" name="ChestPainType" required>
+                                                <option value="">-- Select Type --</option>
+                                                <option value="0">Typical Angina</option>
+                                                <option value="1">Atypical Angina</option>
+                                                <option value="2">Non-anginal Pain</option>
+                                                <option value="3">Asymptomatic</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group-pro">
+                                            <label for="MaxHR">
+                                                <i class="fas fa-pulse"></i>
+                                                Max Heart Rate
+                                                <span class="label-hint">bpm</span>
+                                            </label>
+                                            <input type="number" class="form-control-pro" id="MaxHR" name="MaxHR" min="60" max="202" placeholder="e.g., 150" required>
+                                            <div class="help-text"><i class="fas fa-info-circle"></i> Normal: 60-100 bpm at rest</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group-pro">
+                                            <label for="RestingECG">
+                                                <i class="fas fa-waveform-lines"></i>
+                                                Resting ECG Result
+                                            </label>
+                                            <select class="form-control-pro" id="RestingECG" name="RestingECG" required>
+                                                <option value="">-- Select Result --</option>
+                                                <option value="0">Normal</option>
+                                                <option value="1">ST-T Abnormality</option>
+                                                <option value="2">LVH (Left Ventricular Hypertrophy)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group-pro">
+                                            <label for="ExerciseAngina">
+                                                <i class="fas fa-running"></i>
+                                                Exercise-Induced Angina
+                                            </label>
+                                            <select class="form-control-pro" id="ExerciseAngina" name="ExerciseAngina" required>
+                                                <option value="">-- Select Option --</option>
+                                                <option value="0">No</option>
+                                                <option value="1">Yes</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group-pro">
+                                            <label for="Oldpeak">
+                                                <i class="fas fa-chart-line"></i>
+                                                ST Depression (Oldpeak)
+                                                <span class="label-hint">mm</span>
+                                            </label>
+                                            <input type="number" class="form-control-pro" id="Oldpeak" name="Oldpeak" min="-2.6" max="6.2" step="0.1" placeholder="e.g., 1.5" required>
+                                            <div class="help-text"><i class="fas fa-info-circle"></i> ST segment depression from baseline</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group-pro">
+                                            <label for="ST_Slope">
+                                                <i class="fas fa-arrow-trend-up"></i>
+                                                ST Segment Slope
+                                            </label>
+                                            <select class="form-control-pro" id="ST_Slope" name="ST_Slope" required>
+                                                <option value="">-- Select Slope --</option>
+                                                <option value="0">Upsloping</option>
+                                                <option value="1">Flat</option>
+                                                <option value="2">Downsloping</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Vital Signs Section -->
+                            <div class="form-section">
+                                <div class="form-section-title">
+                                    <i class="fas fa-tachometer-alt"></i> Vital Signs & Biomarkers
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group-pro">
+                                            <label for="RestingBP">
+                                                <i class="fas fa-compress"></i>
+                                                Resting Blood Pressure
+                                                <span class="label-hint">mmHg</span>
+                                            </label>
+                                            <input type="number" class="form-control-pro" id="RestingBP" name="RestingBP" min="0" max="200" placeholder="e.g., 120" required>
+                                            <div class="help-text"><i class="fas fa-info-circle"></i> Normal: < 120 mmHg</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group-pro">
+                                            <label for="Cholesterol">
+                                                <i class="fas fa-flask"></i>
+                                                Total Cholesterol
+                                                <span class="label-hint">mg/dL</span>
+                                            </label>
+                                            <input type="number" class="form-control-pro" id="Cholesterol" name="Cholesterol" min="0" max="603" placeholder="e.g., 200" required>
+                                            <div class="help-text"><i class="fas fa-info-circle"></i> Desirable: < 200 mg/dL</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group-pro">
+                                            <label for="FastingBS">
+                                                <i class="fas fa-droplet"></i>
+                                                Fasting Blood Sugar
+                                            </label>
+                                            <select class="form-control-pro" id="FastingBS" name="FastingBS" required>
+                                                <option value="">-- Select Level --</option>
+                                                <option value="0">≤ 120 mg/dL (Normal)</option>
+                                                <option value="1">> 120 mg/dL (Elevated)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Alert Container -->
+                            <div id="alertContainer" style="margin: 1.5rem 0;"></div>
+
+                            <!-- Loading Spinner -->
+                            <div class="spinner-pro" id="loadingSpinner">
+                                <div class="spinner"></div>
+                                <p style="color: var(--text-light);">Processing clinical data...</p>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div style="display: flex; gap: 12px; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                                <button type="submit" class="btn-pro btn-pro-primary" id="submitBtn">
+                                    <i class="fas fa-flask-vial"></i> Run Assessment
+                                </button>
+                                <button type="reset" class="btn-pro btn-pro-secondary">
+                                    <i class="fas fa-redo"></i> Clear Form
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- RESULTS SECTION -->
+                <div class="results-container" id="resultsContainer" style="margin-top: 2rem;">
+                    <div class="page-header">
+                        <h1><i class="fas fa-clipboard-check"></i> Assessment Results</h1>
+                    </div>
+
+                    <!-- Status Card -->
+                    <div class="result-card-status" id="statusCard">
+                        <div class="result-status-header">
+                            <i class="fas fa-check-circle" style="font-size: 1.8rem;"></i>
+                            <div>
+                                <div class="result-status-title" id="statusTitle">Assessing...</div>
+                                <div style="font-size: 0.85rem; opacity: 0.8;" id="statusTimestamp"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Confidence Metrics -->
+                    <div class="confidence-display">
+                        <div class="confidence-score-main">
+                            <div class="confidence-score-number" id="confidenceScore">--</div>
+                            <div class="confidence-label">Prediction Confidence</div>
+                        </div>
+                        <div class="probability-bars">
+                            <div class="probability-item">
+                                <div class="probability-label">
+                                    <span><i class="fas fa-check-circle" style="color: var(--accent-green);"></i> Healthy</span>
+                                    <span id="healthyPercent">0%</span>
+                                </div>
+                                <div class="probability-bar">
+                                    <div class="probability-fill healthy" id="healthyBar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="probability-item">
+                                <div class="probability-label">
+                                    <span><i class="fas fa-exclamation-circle" style="color: var(--accent-red);"></i> Disease Risk</span>
+                                    <span id="diseasePercent">0%</span>
+                                </div>
+                                <div class="probability-bar">
+                                    <div class="probability-fill disease" id="diseaseBar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Risk Factors -->
+                    <div class="risk-factors-container">
+                        <div class="risk-factors-title">
+                            <i class="fas fa-warning"></i> Identified Risk Factors
+                        </div>
+                        <div id="riskFactorsDisplay"></div>
+                    </div>
+
+                    <!-- Recommendation -->
+                    <div class="card-professional">
+                        <div class="card-header-pro">
+                            <h5><i class="fas fa-lightbulb"></i> Clinical Recommendation</h5>
+                        </div>
+                        <div class="card-body-pro">
+                            <div id="recommendationText" style="font-size: 1rem; line-height: 1.6; color: var(--text-dark);">
+                                Awaiting assessment...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HISTORY TAB -->
+            <div id="history-tab" class="tab-content" style="display: none;">
+                <div class="page-header">
+                    <h1><i class="fas fa-history"></i> Assessment History</h1>
+                </div>
+
+                <div class="card-professional">
+                    <div class="card-header-pro">
+                        <h5><i class="fas fa-list"></i> Previous Assessments</h5>
+                    </div>
+                    <div class="card-body-pro">
+                        <table class="table-professional">
+                            <thead>
+                                <tr>
+                                    <th>Date & Time</th>
+                                    <th>Status</th>
+                                    <th>Confidence</th>
+                                    <th>Risk Level</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: var(--text-light); padding: 2rem;">
+                                        <i class="fas fa-inbox" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                                        <p>No assessment history yet</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANALYTICS TAB -->
+            <div id="analytics-tab" class="tab-content" style="display: none;">
+                <div class="page-header">
+                    <h1><i class="fas fa-chart-bar"></i> System Analytics</h1>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <div class="metric-label">Total Assessments</div>
+                        <div class="metric-value" id="totalAssessments">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-heart-broken" style="color: var(--accent-red);"></i></div>
+                        <div class="metric-label">Disease Cases</div>
+                        <div class="metric-value" id="diseaseCount">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-heart-pulse" style="color: var(--accent-green);"></i></div>
+                        <div class="metric-label">Healthy Cases</div>
+                        <div class="metric-value" id="healthyCount">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-gauge-high"></i></div>
+                        <div class="metric-label">Avg Confidence</div>
+                        <div class="metric-value" id="avgConfidence">0%</div>
+                    </div>
+                </div>
+
+                <div class="card-professional">
+                    <div class="card-header-pro">
+                        <h5><i class="fas fa-chart-line"></i> Assessment Distribution</h5>
+                    </div>
+                    <div class="card-body-pro" style="height: 300px;">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-pro">
+        <strong>CardioVascular PRO</strong> | Enterprise Medical Diagnostics Platform<br>
+        <small>Advanced Risk Assessment System | <span id="footerVersion">v2.1 Professional Edition</span></small><br>
+        <small style="opacity: 0.7; margin-top: 0.5rem; display: block;">⚠️ <strong>DISCLAIMER:</strong> This system is for educational and informational purposes only. It is NOT a substitute for professional medical diagnosis or treatment. Always consult qualified healthcare providers.</small>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        let assessmentChart = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 1000);
+            loadStats();
+            document.getElementById('assessmentForm').addEventListener('submit', handleAssessment);
+        });
+
+        function updateCurrentTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-US', { hour12: true });
+            const dateStr = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            document.getElementById('currentTime').innerHTML = `${dateStr} • ${timeStr}`;
+        }
+
+        function switchTab(tab) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tab + '-tab').style.display = 'block';
+            event.target.closest('.nav-item').classList.add('active');
+
+            if (tab === 'analytics') {
+                setTimeout(() => initChart(), 100);
+            }
+        }
+
+        async function handleAssessment(e) {
+            e.preventDefault();
+
+            const formData = new FormData(document.getElementById('assessmentForm'));
+            const data = Object.fromEntries(formData);
+
+            document.getElementById('loadingSpinner').classList.add('active');
+            document.getElementById('alertContainer').innerHTML = '';
+
+            try {
+                const response = await fetch('/api/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    displayResults(result);
+                    loadStats();
+                } else {
+                    showAlert(result.errors?.[0] || result.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Assessment failed: ' + error.message, 'error');
+            } finally {
+                document.getElementById('loadingSpinner').classList.remove('active');
+            }
+        }
+
+        function displayResults(result) {
+            const container = document.getElementById('resultsContainer');
+            const statusCard = document.getElementById('statusCard');
+
+            const isPositive = result.prediction === 1;
+            statusCard.className = 'result-card-status ' + (isPositive ? 'positive' : 'negative');
+
+            document.getElementById('statusTitle').innerHTML = 
+                (isPositive ? '<i class="fas fa-exclamation-circle"></i> Disease Detected' : '<i class="fas fa-check-circle"></i> Low Risk');
+            document.getElementById('statusTimestamp').textContent = new Date().toLocaleString();
+
+            const conf = (result.confidence * 100).toFixed(1);
+            document.getElementById('confidenceScore').textContent = conf + '%';
+
+            document.getElementById('healthyPercent').textContent = (result.probability_healthy * 100).toFixed(1) + '%';
+            document.getElementById('healthyBar').style.width = (result.probability_healthy * 100) + '%';
+
+            document.getElementById('diseasePercent').textContent = (result.probability_disease * 100).toFixed(1) + '%';
+            document.getElementById('diseaseBar').style.width = (result.probability_disease * 100) + '%';
+
+            let riskHTML = result.risk_factors.length > 0
+                ? result.risk_factors.map(f => `<div class="risk-factor-item"><i class="fas fa-exclamation"></i><div class="risk-factor-text">${f}</div></div>`).join('')
+                : '<div class="risk-factor-item"><i class="fas fa-check"></i><div class="risk-factor-text">No significant risk factors detected</div></div>';
+
+            document.getElementById('riskFactorsDisplay').innerHTML = riskHTML;
+            document.getElementById('recommendationText').innerHTML = 
+                `<strong>Risk Level: ${result.risk_level}</strong><br><br>${result.recommendation}`;
+
+            container.style.display = 'block';
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const stats = await response.json();
+
+                document.getElementById('totalAssessments').textContent = stats.total_predictions;
+                document.getElementById('diseaseCount').textContent = stats.disease_count;
+                document.getElementById('healthyCount').textContent = stats.healthy_count;
+                document.getElementById('avgConfidence').textContent = stats.average_confidence.toFixed(1) + '%';
+
+                // Load history
+                const historyResp = await fetch('/api/history');
+                const history = await historyResp.json();
+                updateHistoryTable(history);
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        function updateHistoryTable(history) {
+            const tbody = document.getElementById('historyTableBody');
+            if (history.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-light); padding: 2rem;"><i class="fas fa-inbox" style="font-size: 2rem; margin-bottom: 0.5rem;"></i><p>No assessment history yet</p></td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = history.slice().reverse().map(h => {
+                const d = h.data;
+                const date = new Date(h.timestamp).toLocaleString();
+                const status = d.prediction === 1 ? '<span style="color: var(--accent-red);"><i class="fas fa-heart-broken"></i> Disease</span>' : '<span style="color: var(--accent-green);"><i class="fas fa-heart-pulse"></i> Healthy</span>';
+                return `<tr>
+                    <td>${date}</td>
+                    <td>${status}</td>
+                    <td>${(d.confidence * 100).toFixed(1)}%</td>
+                    <td>${d.risk_level}</td>
+                    <td><button class="btn-pro btn-pro-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">View</button></td>
+                </tr>`;
+            }).join('');
+        }
+
+        function initChart() {
+            const stats = {
+                healthy: parseInt(document.getElementById('healthyCount').textContent) || 0,
+                disease: parseInt(document.getElementById('diseaseCount').textContent) || 0
+            };
+
+            const ctx = document.getElementById('distributionChart');
+            if (!ctx) return;
+
+            if (assessmentChart) assessmentChart.destroy();
+
+            assessmentChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Healthy', 'Disease Risk'],
+                    datasets: [{
+                        data: [stats.healthy, stats.disease],
+                        backgroundColor: ['#06A77D', '#E63946'],
+                        borderColor: '#FFFFFF',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { size: 12 }, color: '#2C3E50' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function showAlert(msg, type) {
+            const alertClass = type === 'error' ? 'error' : type === 'success' ? 'success' : 'info';
+            const icon = type === 'error' ? 'fa-exclamation-circle' : type === 'success' ? 'fa-check-circle' : 'fa-info-circle';
+            document.getElementById('alertContainer').innerHTML = 
+                `<div class="alert-pro ${alertClass}"><i class="fas ${icon}"></i><div>${msg}</div></div>`;
+        }
+
+        function clearForm() {
+            document.getElementById('assessmentForm').reset();
+            document.getElementById('resultsContainer').style.display = 'none';
+        }
+
+        function exportData() {
+            alert('Export functionality will be available in Enterprise Edition');
+        }
+
+        function printAssessment() {
+            window.print();
+        }
+
+        function showAbout() {
+            alert('CardioVascular PRO v2.1\nEnterprise Medical Diagnostics Platform\n\nAdvanced cardiovascular risk assessment system powered by machine learning.');
+        }
+
+        function showGuidelines() {
+            alert('Clinical Guidelines:\n- All values must be within specified ranges\n- Data should be current and accurate\n- Results require physician validation\n- Always consult qualified healthcare providers');
+        }
+    </script>
+</body>
+
+</html>

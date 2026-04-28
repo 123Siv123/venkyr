@@ -1,0 +1,92 @@
+2026-04-28 09:41:25,019 - INFO - Model loaded successfully
+2026-04-28 09:41:25,057 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.227.118.179:5000
+2026-04-28 09:41:25,057 - INFO - [33mPress CTRL+C to quit[0m
+2026-04-28 09:41:25,060 - INFO -  * Restarting with stat
+2026-04-28 09:41:26,124 - INFO - Model loaded successfully
+2026-04-28 09:41:26,136 - WARNING -  * Debugger is active!
+2026-04-28 09:41:26,145 - INFO -  * Debugger PIN: 545-483-893
+2026-04-28 09:43:36,188 - INFO - Model loaded successfully
+2026-04-28 09:43:36,210 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.227.118.179:5000
+2026-04-28 09:43:36,211 - INFO - [33mPress CTRL+C to quit[0m
+2026-04-28 09:43:36,213 - INFO -  * Restarting with stat
+2026-04-28 09:43:37,370 - INFO - Model loaded successfully
+2026-04-28 09:43:37,379 - WARNING -  * Debugger is active!
+2026-04-28 09:43:37,384 - INFO -  * Debugger PIN: 545-483-893
+2026-04-28 09:43:55,898 - INFO - 127.0.0.1 - - [28/Apr/2026 09:43:55] "GET / HTTP/1.1" 200 -
+2026-04-28 09:43:56,328 - INFO - 127.0.0.1 - - [28/Apr/2026 09:43:56] "GET /api/stats HTTP/1.1" 200 -
+2026-04-28 09:43:56,341 - INFO - 127.0.0.1 - - [28/Apr/2026 09:43:56] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-04-28 09:45:07,180 - INFO - Prediction made: Heart Disease Detected
+2026-04-28 09:45:07,181 - INFO - 127.0.0.1 - - [28/Apr/2026 09:45:07] "POST /api/predict HTTP/1.1" 200 -
+2026-04-28 09:45:07,430 - INFO - 127.0.0.1 - - [28/Apr/2026 09:45:07] "GET /api/stats HTTP/1.1" 200 -
+2026-04-28 09:49:06,713 - INFO -  * Detected change in 'C:\\Users\\DUSKY\\Downloads\\Heart Disease\\Heart Disease\\app.py', reloading
+2026-04-28 09:49:06,834 - INFO -  * Restarting with stat
+2026-04-28 09:49:08,054 - INFO - Model loaded successfully
+2026-04-28 09:49:08,054 - INFO - CardioVascular PRO v2.1 Starting...
+2026-04-28 09:49:08,054 - INFO - ============================================================
+2026-04-28 09:49:08,068 - WARNING -  * Debugger is active!
+2026-04-28 09:49:08,074 - INFO -  * Debugger PIN: 545-483-893
+2026-04-28 09:49:13,727 - INFO -  * Detected change in 'C:\\Users\\DUSKY\\Downloads\\Heart Disease\\Heart Disease\\app.py', reloading
+2026-04-28 09:49:13,850 - INFO -  * Restarting with stat
+2026-04-28 09:49:15,151 - INFO - Model loaded successfully
+2026-04-28 09:49:15,153 - INFO - CardioVascular PRO v2.1 Starting...
+2026-04-28 09:49:15,153 - INFO - ============================================================
+2026-04-28 09:49:15,160 - WARNING -  * Debugger is active!
+2026-04-28 09:49:15,171 - INFO -  * Debugger PIN: 545-483-893
+2026-04-28 09:49:24,489 - INFO - Model loaded successfully
+2026-04-28 09:49:24,489 - INFO - CardioVascular PRO v2.1 Starting...
+2026-04-28 09:49:24,489 - INFO - ============================================================
+2026-04-28 09:49:24,511 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.227.118.179:5000
+2026-04-28 09:49:24,512 - INFO - [33mPress CTRL+C to quit[0m
+2026-04-28 09:49:24,513 - INFO -  * Restarting with stat
+2026-04-28 09:49:25,563 - INFO - Model loaded successfully
+2026-04-28 09:49:25,563 - INFO - CardioVascular PRO v2.1 Starting...
+2026-04-28 09:49:25,563 - INFO - ============================================================
+2026-04-28 09:49:25,573 - WARNING -  * Debugger is active!
+2026-04-28 09:49:25,583 - INFO -  * Debugger PIN: 545-483-893
+2026-04-28 09:50:19,600 - INFO - Model loaded successfully
+2026-04-28 09:50:19,602 - INFO - CardioVascular PRO v2.1 Starting...
+2026-04-28 09:50:19,602 - INFO - ============================================================
+2026-04-28 09:50:19,621 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.227.118.179:5000
+2026-04-28 09:50:19,621 - INFO - [33mPress CTRL+C to quit[0m
+2026-04-28 09:50:19,622 - INFO -  * Restarting with stat
+2026-04-28 09:50:20,673 - INFO - Model loaded successfully
+2026-04-28 09:50:20,681 - INFO - CardioVascular PRO v2.1 Starting...
+2026-04-28 09:50:20,681 - INFO - ============================================================
+2026-04-28 09:50:20,690 - WARNING -  * Debugger is active!
+2026-04-28 09:50:20,690 - INFO -  * Debugger PIN: 545-483-893
+2026-04-28 09:50:30,209 - INFO - 127.0.0.1 - - [28/Apr/2026 09:50:30] "GET / HTTP/1.1" 200 -
+2026-04-28 09:50:30,629 - INFO - 127.0.0.1 - - [28/Apr/2026 09:50:30] "GET /api/stats HTTP/1.1" 200 -
+2026-04-28 09:50:30,945 - INFO - 127.0.0.1 - - [28/Apr/2026 09:50:30] "GET /api/history HTTP/1.1" 200 -
+2026-04-28 09:50:31,137 - INFO - 127.0.0.1 - - [28/Apr/2026 09:50:31] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-04-28 09:50:52,390 - INFO - 127.0.0.1 - - [28/Apr/2026 09:50:52] "GET / HTTP/1.1" 200 -
+2026-04-28 09:50:52,860 - INFO - 127.0.0.1 - - [28/Apr/2026 09:50:52] "GET /api/stats HTTP/1.1" 200 -
+2026-04-28 09:50:52,870 - INFO - 127.0.0.1 - - [28/Apr/2026 09:50:52] "GET /api/history HTTP/1.1" 200 -
+2026-04-28 09:52:51,414 - WARNING - Validation errors: ['Age must be between 28 and 77']
+2026-04-28 09:52:51,414 - INFO - 127.0.0.1 - - [28/Apr/2026 09:52:51] "[31m[1mPOST /api/predict HTTP/1.1[0m" 400 -
+2026-04-28 09:52:57,848 - INFO - Prediction made: Healthy
+2026-04-28 09:52:57,849 - INFO - 127.0.0.1 - - [28/Apr/2026 09:52:57] "POST /api/predict HTTP/1.1" 200 -
+2026-04-28 09:52:58,173 - INFO - 127.0.0.1 - - [28/Apr/2026 09:52:58] "GET /api/stats HTTP/1.1" 200 -
+2026-04-28 09:52:58,432 - INFO - 127.0.0.1 - - [28/Apr/2026 09:52:58] "GET /api/history HTTP/1.1" 200 -
+2026-04-28 09:53:22,523 - WARNING - Validation errors: ['Missing feature: Age', 'Missing feature: Sex', 'Missing feature: ChestPainType', 'Missing feature: RestingBP', 'Missing feature: Cholesterol', 'Missing feature: FastingBS', 'Missing feature: RestingECG', 'Missing feature: MaxHR', 'Missing feature: ExerciseAngina', 'Missing feature: Oldpeak', 'Missing feature: ST_Slope']
+2026-04-28 09:53:22,524 - INFO - 127.0.0.1 - - [28/Apr/2026 09:53:22] "[31m[1mPOST /api/predict HTTP/1.1[0m" 400 -
+2026-04-28 09:53:33,854 - INFO - Prediction made: Heart Disease Detected
+2026-04-28 09:53:33,854 - INFO - 127.0.0.1 - - [28/Apr/2026 09:53:33] "POST /api/predict HTTP/1.1" 200 -
+2026-04-28 09:54:02,006 - INFO - 127.0.0.1 - - [28/Apr/2026 09:54:02] "GET /api/stats HTTP/1.1" 200 -
+2026-04-28 09:54:13,491 - INFO - 127.0.0.1 - - [28/Apr/2026 09:54:13] "GET /api/health-check HTTP/1.1" 200 -
+2026-04-28 09:54:22,271 - INFO - 127.0.0.1 - - [28/Apr/2026 09:54:22] "GET /api/system/info HTTP/1.1" 200 -
+2026-04-28 09:54:25,496 - INFO - 127.0.0.1 - - [28/Apr/2026 09:54:25] "GET /api/export/csv HTTP/1.1" 200 -
+2026-04-28 09:54:29,494 - INFO - 127.0.0.1 - - [28/Apr/2026 09:54:29] "GET / HTTP/1.1" 200 -
+2026-04-28 09:54:29,750 - INFO - 127.0.0.1 - - [28/Apr/2026 09:54:29] "GET /api/stats HTTP/1.1" 200 -
+2026-04-28 09:54:29,836 - INFO - 127.0.0.1 - - [28/Apr/2026 09:54:29] "GET /api/history HTTP/1.1" 200 -

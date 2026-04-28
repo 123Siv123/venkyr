@@ -1,0 +1,4 @@
+Assessment_ID,Date_Time,Age,Sex,Prediction,Status,Confidence,Risk_Level
+1,2026-04-28 09:45:07,--,--,1,Heart Disease Detected,0.93,High
+2,2026-04-28 09:52:57,--,--,0,Healthy,0.80,High
+3,2026-04-28 09:53:33,--,--,1,Heart Disease Detected,0.89,High
